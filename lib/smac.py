@@ -445,6 +445,8 @@ def smac_dir ( r_surf, tetas, phis, tetav, phiv,pressure,taup550, uo3, uh2o, coe
  
 #=============================================================================
 if __name__=="__main__" :
+    import grass.script as gs
+
     #example
     theta_s = 45
     theta_v = 5

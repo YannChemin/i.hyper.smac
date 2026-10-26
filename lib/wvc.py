@@ -23,6 +23,10 @@ try:
 except ImportError:
     from utils import get_band_info, find_nearest_band, convert_wavelength_to_nm, get_raster3d_info
 
+# Climatological prior column water vapour (g/cm²), shared by the optimal
+# estimation and its uncertainty map.
+PRIOR_WVC = 2.0
+
 # Water vapor absorption features (in nm)
 # Window edges placed outside absorption wings for clean continuum shoulders
 WATER_VAPOR_BANDS = {
@@ -523,7 +527,7 @@ class WVCEstimator:
         import numpy as np
         
         # Prior WVC values (climatological or scene-based)
-        prior_wvc = 2.0  # g/cm² typical value
+        prior_wvc = PRIOR_WVC
         prior_uncertainty = 0.5  # g/cm²
         
         # Measurement uncertainty (from band depth retrieval)
@@ -673,7 +677,7 @@ class WVCEstimator:
         
         # Combined uncertainty map
         avg_factor = np.mean(uncertainty_factors)
-        total_uncertainty = base_uncertainty * avg_factor * (1 + std_wvc / prior_wvc)
+        total_uncertainty = base_uncertainty * avg_factor * (1 + std_wvc / PRIOR_WVC)
         
         # Create uncertainty map
         uncertainty_map = f"tmp_wvc_uncertainty_{os.getpid()}"
